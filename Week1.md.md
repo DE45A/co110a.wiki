@@ -17,6 +17,7 @@ CHIP And {
     Not(in=miku,out=out);
 }
 ```
+a*b=!(!(a*b))
 ## or
 ```
 CHIP Or {
@@ -29,6 +30,7 @@ CHIP Or {
     Not(in=miko,out=out);
 }
 ```
+a+b=!(!(a+b))<br>!(!(a+b))=!(!a*!b)-->德摩根定律
 ## Xor
 ```
 CHIP Xor {
@@ -40,6 +42,7 @@ CHIP Xor {
     And(a=miku,b=miko,out=out);
 }
 ```
+a^b=(a+b)*(!(a*b));
 ## Mux
 ```
 CHIP Mux {
