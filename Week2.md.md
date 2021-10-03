@@ -135,5 +135,54 @@ CHIP Mux8Way16 {
 ```
 ## DMux4Way
 ```
-
+CHIP DMux4Way {
+    IN in, sel[2];
+    OUT a, b, c, d;
+    PARTS:
+    Not(in=sel[0],out=miku);
+    Not(in=sel[1],out=haato);
+    And(a=miku,b=haato,out=peko);
+    And(a=in,b=peko,out=a);
+    And(a=haato,b=sel[0],out=miko);
+    And(a=in,b=miko,out=b);
+    And(a=sel[1],b=miku,out=fbk);
+    And(a=in,b=fbk,out=c);
+    And(a=sel[0],b=sel[1],out=TMT);
+    And(a=in,b=TMT,out=d);
+}
+```
+## DMux8Way
+```
+CHIP DMux8Way {
+    IN in, sel[3];
+    OUT a, b, c, d, e, f, g, h;
+    PARTS:
+    Not(in=sel[0],out=miku);
+    Not(in=sel[1],out=haato);
+    Not(in=sel[2],out=fbk);
+    And(a=fbk,b=haato,out=a0);
+    And(a=a0,b=miku,out=a1);
+    And(a=a1,b=in,out=a);
+    And(a=fbk,b=haato,out=b0);
+    And(a=b0,b=sel[0],out=b1);
+    And(a=b1,b=in,out=b);
+    And(a=fbk,b=sel[1],out=c0);
+    And(a=c0,b=miku,out=c1);
+    And(a=c1,b=in,out=c);
+    And(a=fbk,b=sel[1],out=d0);
+    And(a=d0,b=sel[0],out=d1);
+    And(a=d1,b=in,out=d);
+    And(a=sel[2],b=haato,out=e0);
+    And(a=e0,b=miku,out=e1);
+    And(a=e1,b=in,out=e);
+    And(a=sel[2],b=haato,out=f0);
+    And(a=f0,b=sel[0],out=f1);
+    And(a=f1,b=in,out=f);
+    And(a=sel[2],b=sel[1],out=g0);
+    And(a=g0,b=miku,out=g1);
+    And(a=g1,b=in,out=g);
+    And(a=sel[2],b=sel[1],out=h0);
+    And(a=h0,b=sel[0],out=h1);
+    And(a=h1,b=in,out=h);
+}
 ```
