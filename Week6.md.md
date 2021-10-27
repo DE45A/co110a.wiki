@@ -68,5 +68,14 @@ CHIP RAM16K {
 ```
 ## PC
 ```
-
+CHIP PC {
+    IN in[16],load,inc,reset;
+    OUT out[16];
+    PARTS:
+    Register(in=miku,load=true,out=out,out=peko);
+    Inc16(in=peko,out=cc);
+    Mux16(a=haato,b=false,sel=reset,out=miku);
+    Mux16(a=TMT,b=in,sel=load,out=haato);
+    Mux16(a=peko,b=cc,sel=inc,out=TMT);
+}
 ```
